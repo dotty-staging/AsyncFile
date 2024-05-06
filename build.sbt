@@ -40,7 +40,7 @@ lazy val root = crossProject(JSPlatform, JVMPlatform).in(file("."))
       "org.scalatest" %%% "scalatest" % deps.test.scalaTest % Test,
     ),
     scalacOptions ++= Seq(
-      "-deprecation", "-unchecked", "-feature", "-encoding", "utf8", "-Xlint", "-Xsource:2.13",
+      "-deprecation", "-unchecked", "-feature", "-encoding", "utf8", "-Xsource:2.13",
     ),
     Compile / compile / scalacOptions ++= {
       val jdkGt8  = scala.util.Properties.isJavaAtLeast("9")
