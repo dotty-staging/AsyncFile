@@ -51,7 +51,7 @@ trait AsyncFileCompanion {
 
   val log: Logger = new Logger("AsyncFile",
     try {
-      sys.props.getOrElse(PROP_LOG_LEVEL, null).toInt
+      sys.props.get(PROP_LOG_LEVEL).get.toInt
     } catch {
       case _: Exception => Level.Warn
     }

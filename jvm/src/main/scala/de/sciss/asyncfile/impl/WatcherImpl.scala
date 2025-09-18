@@ -160,11 +160,11 @@ object WatcherImpl {
 
     protected final val path = Paths.get(uri)
 
-    private val parentPath: Path = {
+    private val parentPath: Path | Null = {
       val d = path.toFile.getParentFile
       if (d == null) null else d.toPath
     }
-    private val relPath: Path =
+    private val relPath: Path | Null =
       if (parentPath == null) null else parentPath.relativize(path)
 
     private var selfKeyOption = Option.empty[WatchKey]
